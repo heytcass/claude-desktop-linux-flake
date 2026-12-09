@@ -1,7 +1,7 @@
 {
-  "version": "18.19841.1",
+  "version": "18.57950.1",
   "hashes": {
-    "amd64": "sha256-4oakiXFUuHA/8/+Cy6CaQM+eyKgJcGSwahXOqfTiSVk=",
-    "arm64": "sha256-3jSz6N10KBPTU7+Ef/bu4VDkeffwjBL49pkXyQnFUhs="
+    "amd64": "sha256-g5GQqp/9aHSUqtYFGntQrs9tRxjKrlCIScIqRcY3gIg=",
+    "arm64": "sha256-ymztvpGHKPQcEg2or909eQ39+8w9fyn9l4WPjU6VTD4="
   }
 }
