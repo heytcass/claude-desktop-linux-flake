@@ -85,6 +85,25 @@ mature IME/HiDPI rendering path.
 | `CLAUDE_USE_X11` | unset | Set to `1` to force XWayland (`--ozone-platform=x11`) instead of native Wayland. |
 | `GTK_USE_PORTAL` | `1` | Use the XDG portal for native file dialogs. Set to `0` to use Electron's built-in GTK dialogs. |
 
+### Extra Chromium flags (`commandLineArgs`)
+
+The package takes a `commandLineArgs` string, appended to the launcher after the
+defaults above:
+
+```nix
+inputs.claude-desktop-linux.packages.${system}.claude-desktop.override {
+  commandLineArgs = "--password-store=gnome-libsecret";
+}
+```
+
+That flag is the one you most likely want. Chromium chooses where to keep
+secrets from `XDG_CURRENT_DESKTOP` and only recognizes GNOME- and KDE-family
+desktops. On other compositors (Hyprland, Sway, niri, ...) it falls back to an
+unencrypted store even when a Secret Service such as gnome-keyring is running,
+and Claude shows a warning that SSH passwords and environment variables won't be
+saved. Use `gnome-libsecret` for any Secret Service provider, or `kwallet6` for
+KWallet.
+
 ## Sandboxing on non-NixOS
 
 The Nix store can't carry SUID binaries, so the package removes Chromium's
