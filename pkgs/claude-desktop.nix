@@ -41,6 +41,15 @@
   libnotify,
   libpulseaudio,
   libsecret,
+  # Extra Chromium/Electron switches appended to the launcher, after the
+  # defaults and before the caller's own arguments (the nixpkgs convention
+  # for Chromium-based packages). Set with
+  #   claude-desktop.override { commandLineArgs = "--password-store=gnome-libsecret"; }
+  # The canonical use is exactly that flag: Chromium picks its secret store
+  # from XDG_CURRENT_DESKTOP and only knows GNOME/KDE-family names, so on
+  # Hyprland, Sway, niri and friends it falls back to an unencrypted store
+  # even when a Secret Service (gnome-keyring, KeePassXC, ...) is running.
+  commandLineArgs ? "",
 }:
 let
   pname = "claude-desktop";
@@ -204,6 +213,7 @@ stdenv.mkDerivation {
       --add-flags "--enable-wayland-ime" \
       --add-flags "--wayland-text-input-version=3" \
       --add-flags "\''${CLAUDE_USE_X11:+--ozone-platform=x11}" \
+      --add-flags ${lib.escapeShellArg commandLineArgs} \
       --set-default GTK_USE_PORTAL "1" \
       --set CHROME_DESKTOP "$desktopName" \
       --prefix XDG_DATA_DIRS : "$out/share"
